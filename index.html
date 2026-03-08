@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - Delivery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 3em;
+            font-weight: bold;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.2em;
+        }
+        
+        .category {
+            margin-bottom: 50px;
+        }
+        
+        .category-title {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.3);
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .menu-item {
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #FF6B6B, #FFE66D);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-item:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: #FF6B6B;
+        }
+        
+        .item-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        
+        .item-detail {
+            color: #555;
+            font-size: 0.95em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+            min-height: 60px;
+        }
+        
+        .item-price {
+            font-size: 1.8em;
+            color: #FF6B6B;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .item-price::before {
+            content: '$';
+            font-size: 0.7em;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .container {
+                padding: 25px;
+            }
+        }
+        
+        .empty-category {
+            text-align: center;
+            color: #999;
+            padding: 30px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍕 Nuestro Menú</h1>
+        <p class="subtitle">Todos nuestros platos preparados con ingredientes frescos y de calidad</p>
+        
+        
+                <div class="category">
+                    <div class="category-title">Empanadas</div>
+                    <div class="menu-grid">
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada de Carne</div>
+                                <div class="item-detail">Carne cortada a cuchillo, cebolla, huevo y aceitunas</div>
+                                <div class="item-price">280.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada de Pollo</div>
+                                <div class="item-detail">Pollo desmenuzado con cebolla y morrón</div>
+                                <div class="item-price">270.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada de Jamón y Queso</div>
+                                <div class="item-detail">Jamón cocido y queso mozzarella</div>
+                                <div class="item-price">250.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada de Humita</div>
+                                <div class="item-detail">Choclo cremoso con cebolla y queso</div>
+                                <div class="item-price">260.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada de Carne Picante</div>
+                                <div class="item-detail">Carne con ají molido y pimentón</div>
+                                <div class="item-price">290.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada de Verdura</div>
+                                <div class="item-detail">Acelga, cebolla, huevo y queso</div>
+                                <div class="item-price">240.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada de Roquefort</div>
+                                <div class="item-detail">Queso roquefort con nueces</div>
+                                <div class="item-price">300.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada Caprese</div>
+                                <div class="item-detail">Tomate, mozzarella y albahaca</div>
+                                <div class="item-price">280.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada de Carne Suave</div>
+                                <div class="item-detail">Carne picada con cebolla y especias suaves</div>
+                                <div class="item-price">270.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada de Atún</div>
+                                <div class="item-detail">Atún, tomate, cebolla y aceitunas</div>
+                                <div class="item-price">310.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada Árabe</div>
+                                <div class="item-detail">Carne con cebolla, tomate y especias árabes</div>
+                                <div class="item-price">290.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada de Choclo</div>
+                                <div class="item-detail">Choclo en grano con salsa blanca</div>
+                                <div class="item-price">250.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada de Panceta y Ciruela</div>
+                                <div class="item-detail">Panceta ahumada con ciruela y queso</div>
+                                <div class="item-price">320.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada de Jamón Crudo y Rúcula</div>
+                                <div class="item-detail">Jamón crudo, rúcula y parmesano</div>
+                                <div class="item-price">340.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Empanada de Cebolla y Queso</div>
+                                <div class="item-detail">Cebolla caramelizada con queso cremoso</div>
+                                <div class="item-price">260.00</div>
+                            </div>
+                        
+                    </div>
+                </div>
+            
+                <div class="category">
+                    <div class="category-title">Pizzas</div>
+                    <div class="menu-grid">
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Muzzarella</div>
+                                <div class="item-detail">Salsa de tomate, muzzarella y aceitunas (Grande)</div>
+                                <div class="item-price">4200.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Napolitana</div>
+                                <div class="item-detail">Muzzarella, tomate, ajo y albahaca (Grande)</div>
+                                <div class="item-price">4500.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Calabresa</div>
+                                <div class="item-detail">Muzzarella, longaniza calabresa y cebolla (Grande)</div>
+                                <div class="item-price">4800.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Jamón y Morrón</div>
+                                <div class="item-detail">Muzzarella, jamón cocido y morrón asado (Grande)</div>
+                                <div class="item-price">4600.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Fugazzeta</div>
+                                <div class="item-detail">Cebolla, muzzarella y orégano (Grande)</div>
+                                <div class="item-price">4400.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Cuatro Quesos</div>
+                                <div class="item-detail">Muzzarella, roquefort, provolone y parmesano (Grande)</div>
+                                <div class="item-price">5200.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Especial</div>
+                                <div class="item-detail">Muzzarella, jamón, morrón, aceitunas y huevo (Grande)</div>
+                                <div class="item-price">5000.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Anchoas</div>
+                                <div class="item-detail">Muzzarella, anchoas, ajo y aceitunas (Grande)</div>
+                                <div class="item-price">4900.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Rúcula</div>
+                                <div class="item-detail">Muzzarella, tomate cherry, rúcula y parmesano (Grande)</div>
+                                <div class="item-price">5100.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Panceta y Verdeo</div>
+                                <div class="item-detail">Muzzarella, panceta y cebolla de verdeo (Grande)</div>
+                                <div class="item-price">4800.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Jamón Crudo</div>
+                                <div class="item-detail">Muzzarella, jamón crudo y rúcula (Grande)</div>
+                                <div class="item-price">5500.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Palmitos</div>
+                                <div class="item-detail">Muzzarella, palmitos y salsa golf (Grande)</div>
+                                <div class="item-price">5300.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Roquefort y Nuez</div>
+                                <div class="item-detail">Muzzarella, roquefort y nueces (Grande)</div>
+                                <div class="item-price">5200.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Vegetariana</div>
+                                <div class="item-detail">Muzzarella, berenjena, zucchini, morrón y cebolla (Grande)</div>
+                                <div class="item-price">4700.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Pizza Provenzal</div>
+                                <div class="item-detail">Muzzarella, ajo, perejil y aceite de oliva (Grande)</div>
+                                <div class="item-price">4300.00</div>
+                            </div>
+                        
+                    </div>
+                </div>
+            
+                <div class="category">
+                    <div class="category-title">Minutas</div>
+                    <div class="menu-grid">
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Lomito Completo</div>
+                                <div class="item-detail">Carne de lomo, lechuga, tomate, jamón, queso, huevo y papas fritas</div>
+                                <div class="item-price">5200.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Milanesa Napolitana</div>
+                                <div class="item-detail">Milanesa de carne con salsa, jamón, muzzarella y papas fritas</div>
+                                <div class="item-price">4800.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Hamburguesa Completa</div>
+                                <div class="item-detail">Carne, lechuga, tomate, jamón, queso, huevo y papas fritas</div>
+                                <div class="item-price">4500.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Suprema a la Maryland</div>
+                                <div class="item-detail">Suprema de pollo con banana, durazno y papas fritas</div>
+                                <div class="item-price">4200.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Milanesa a Caballo</div>
+                                <div class="item-detail">Milanesa de carne con dos huevos fritos y papas fritas</div>
+                                <div class="item-price">4600.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Sandwich de Bondiola</div>
+                                <div class="item-detail">Bondiola braseada con chimichurri, tomate y lechuga</div>
+                                <div class="item-price">4800.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Tostado Triple Jamón y Queso</div>
+                                <div class="item-detail">Triple de jamón y queso con papas fritas</div>
+                                <div class="item-price">3200.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Choripán Completo</div>
+                                <div class="item-detail">Chorizo parrillero con chimichurri, tomate y lechuga</div>
+                                <div class="item-price">2800.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Suprema Napolitana</div>
+                                <div class="item-detail">Suprema de pollo con salsa, jamón, muzzarella y papas fritas</div>
+                                <div class="item-price">4600.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Sándwich de Milanesa</div>
+                                <div class="item-detail">Milanesa, lechuga, tomate y mayonesa con papas fritas</div>
+                                <div class="item-price">4000.00</div>
+                            </div>
+                        
+                    </div>
+                </div>
+            
+                <div class="category">
+                    <div class="category-title">Bebidas</div>
+                    <div class="menu-grid">
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Coca Cola 1.5L</div>
+                                <div class="item-detail">Gaseosa Coca Cola 1.5 litros</div>
+                                <div class="item-price">1400.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Coca Cola Zero 1.5L</div>
+                                <div class="item-detail">Gaseosa Coca Cola Zero 1.5 litros</div>
+                                <div class="item-price">1400.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Sprite 1.5L</div>
+                                <div class="item-detail">Gaseosa Sprite 1.5 litros</div>
+                                <div class="item-price">1400.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Fanta 1.5L</div>
+                                <div class="item-detail">Gaseosa Fanta 1.5 litros</div>
+                                <div class="item-price">1400.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Agua Mineral sin Gas 500ml</div>
+                                <div class="item-detail">Agua mineral sin gas</div>
+                                <div class="item-price">700.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Agua Mineral con Gas 500ml</div>
+                                <div class="item-detail">Agua mineral con gas</div>
+                                <div class="item-price">700.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Cerveza Quilmes 1L</div>
+                                <div class="item-detail">Cerveza Quilmes litro</div>
+                                <div class="item-price">1800.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Cerveza Brahma 1L</div>
+                                <div class="item-detail">Cerveza Brahma litro</div>
+                                <div class="item-price">1800.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Jugo Baggio Naranja 1L</div>
+                                <div class="item-detail">Jugo de naranja Baggio</div>
+                                <div class="item-price">1200.00</div>
+                            </div>
+                        
+                            <div class="menu-item">
+                                <div class="item-name">Jugo Baggio Manzana 1L</div>
+                                <div class="item-detail">Jugo de manzana Baggio</div>
+                                <div class="item-price">1200.00</div>
+                            </div>
+                        
+                    </div>
+                </div>
+            
+    </div>
+</body>
+</html>
